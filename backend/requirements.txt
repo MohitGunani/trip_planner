@@ -1,0 +1,4 @@
+boto3>=1.37,<2
+pydantic>=2.10,<3
+youtube-transcript-api>=1.2,<2
+python-dotenv>=1,<2

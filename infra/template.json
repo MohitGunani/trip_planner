@@ -1,0 +1,374 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Transform": "AWS::Serverless-2016-10-31",
+  "Parameters": {
+    "Origin": {
+      "Type": "String"
+    },
+    "ModelId": {
+      "Type": "String",
+      "Default": "us.amazon.nova-lite-v1:0"
+    }
+  },
+  "Globals": {
+    "Function": {
+      "Runtime": "python3.12",
+      "Timeout": 28,
+      "MemorySize": 512,
+      "Environment": {
+        "Variables": {
+          "MOCK_AI": "false",
+          "MODEL_ID": {
+            "Ref": "ModelId"
+          },
+          "Trips": {
+            "Ref": "Trips"
+          },
+          "Members": {
+            "Ref": "Members"
+          },
+          "Messages": {
+            "Ref": "Messages"
+          },
+          "Itineraries": {
+            "Ref": "Itineraries"
+          }
+        }
+      }
+    }
+  },
+  "Resources": {
+    "Trips": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "KeySchema": [
+          {
+            "AttributeName": "tripId",
+            "KeyType": "HASH"
+          }
+        ],
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "tripId",
+            "AttributeType": "S"
+          }
+        ]
+      }
+    },
+    "Members": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "KeySchema": [
+          {
+            "AttributeName": "tripId",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "memberId",
+            "KeyType": "RANGE"
+          }
+        ],
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "tripId",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "memberId",
+            "AttributeType": "S"
+          }
+        ]
+      }
+    },
+    "Messages": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "KeySchema": [
+          {
+            "AttributeName": "tripId",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "createdAt",
+            "KeyType": "RANGE"
+          }
+        ],
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "tripId",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "createdAt",
+            "AttributeType": "S"
+          }
+        ]
+      }
+    },
+    "Itineraries": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "KeySchema": [
+          {
+            "AttributeName": "tripId",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "version",
+            "KeyType": "RANGE"
+          }
+        ],
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "tripId",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "version",
+            "AttributeType": "N"
+          }
+        ]
+      }
+    },
+    "Api": {
+      "Type": "AWS::Serverless::HttpApi",
+      "Properties": {
+        "CorsConfiguration": {
+          "AllowOrigins": [
+            {
+              "Ref": "Origin"
+            }
+          ],
+          "AllowMethods": [
+            "POST"
+          ],
+          "AllowHeaders": [
+            "Content-Type"
+          ]
+        },
+        "DefaultRouteSettings": {
+          "ThrottlingBurstLimit": 12,
+          "ThrottlingRateLimit": 6
+        }
+      }
+    },
+    "generatePlan": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "Handler": "app.generatePlan",
+        "CodeUri": "../backend/",
+        "Policies": [
+          {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:Query",
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem"
+                ],
+                "Resource": [
+                  {
+                    "Fn::GetAtt": [
+                      "Trips",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Members",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Messages",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Itineraries",
+                      "Arn"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": "bedrock:InvokeModel",
+                "Resource": [
+                  {
+                    "Fn::Sub": "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}"
+                  },
+                  "arn:aws:bedrock:us-*::foundation-model/amazon.nova-lite-v1:0"
+                ]
+              }
+            ]
+          }
+        ],
+        "Events": {
+          "Post": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "Api"
+              },
+              "Path": "/generatePlan",
+              "Method": "POST"
+            }
+          }
+        }
+      }
+    },
+    "analyzeChatChange": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "Handler": "app.analyzeChatChange",
+        "CodeUri": "../backend/",
+        "Policies": [
+          {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:Query",
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem"
+                ],
+                "Resource": [
+                  {
+                    "Fn::GetAtt": [
+                      "Trips",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Members",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Messages",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Itineraries",
+                      "Arn"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": "bedrock:InvokeModel",
+                "Resource": [
+                  {
+                    "Fn::Sub": "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}"
+                  },
+                  "arn:aws:bedrock:us-*::foundation-model/amazon.nova-lite-v1:0"
+                ]
+              }
+            ]
+          }
+        ],
+        "Events": {
+          "Post": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "Api"
+              },
+              "Path": "/analyzeChatChange",
+              "Method": "POST"
+            }
+          }
+        }
+      }
+    },
+    "analyzeVideoLink": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "Handler": "app.analyzeVideoLink",
+        "CodeUri": "../backend/",
+        "Policies": [
+          {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:Query",
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem"
+                ],
+                "Resource": [
+                  {
+                    "Fn::GetAtt": [
+                      "Trips",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Members",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Messages",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "Itineraries",
+                      "Arn"
+                    ]
+                  }
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": "bedrock:InvokeModel",
+                "Resource": [
+                  {
+                    "Fn::Sub": "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}"
+                  },
+                  "arn:aws:bedrock:us-*::foundation-model/amazon.nova-lite-v1:0"
+                ]
+              }
+            ]
+          }
+        ],
+        "Events": {
+          "Post": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "Api"
+              },
+              "Path": "/analyzeVideoLink",
+              "Method": "POST"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "ApiUrl": {
+      "Value": {
+        "Fn::Sub": "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
+      }
+    }
+  }
+}

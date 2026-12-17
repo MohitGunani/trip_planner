@@ -1,0 +1,261 @@
+@import "tailwindcss";
+body {
+  font:
+    500 15px/1.6 "Manrope Variable",
+    sans-serif;
+  color: #103351;
+  background: #f0f7fc;
+}
+header,
+button,
+small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  padding: 15px 6%;
+  background: white;
+  flex-wrap: wrap;
+}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  background: #edf5fb;
+  padding: 9px 14px;
+  border-radius: 11px;
+  font-weight: 750;
+  font-size: 14px;
+  margin: 2px;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.5;
+}
+svg {
+  width: 18px;
+  height: 18px;
+}
+.logo {
+  margin-right: auto;
+  background: none;
+  font-size: 22px;
+  letter-spacing: -1px;
+  padding-left: 0;
+}
+.logo svg {
+  width: 33px;
+  height: 33px;
+}
+.logo span,
+.logo svg,
+em,
+.demo,
+small,
+b {
+  color: #086fb2;
+}
+.light {
+  background: white;
+  border: 1px solid #c7dded;
+}
+main {
+  position: relative;
+  min-height: calc(100svh - 82px);
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.hero {
+  padding: 6% 0 9% 8%;
+}
+small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+h1 {
+  font-size: clamp(48px, 6vw, 100px);
+  line-height: 1.08;
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  margin: 22px 0;
+}
+em {
+  font-family: Georgia;
+  font-weight: 500;
+  font-size: 1.15em;
+}
+p {
+  font-size: 18px;
+  max-width: 495px;
+  margin-bottom: 28px;
+  color: #385670;
+}
+.primary,
+.active {
+  background: #076eb3;
+  color: white;
+}
+.hero button {
+  padding: 16px 21px;
+  font-size: 15px;
+}
+.hero .demo {
+  background: none;
+  padding-left: 0;
+  margin-top: 13px;
+}
+.demo svg {
+  fill: currentColor;
+}
+article {
+  max-width: 1400px;
+  margin: auto;
+  padding: 2% 4%;
+}
+.box {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid #deebf5;
+  box-shadow: 0 6px 24px #13446709;
+  min-width: 0;
+}
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+  font-size: 26px;
+}
+h3 {
+  font-size: 19px;
+}
+aside {
+  position: fixed;
+  inset: 0;
+  background: #09274777;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+aside .box {
+  max-height: 90vh;
+  overflow: auto;
+  width: min(94vw, 490px);
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccddea;
+  border-radius: 11px;
+  margin: 8px 0 14px;
+}
+legend,
+label {
+  font-weight: 700;
+  display: block;
+  margin-top: 10px;
+  text-transform: capitalize;
+}
+input {
+  text-transform: none;
+}
+.bubble {
+  border-radius: 14px;
+  background: #f5f7fa;
+  padding: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.ai {
+  background: #e8f6ff;
+}
+.scroll {
+  overflow: auto;
+  max-height: 72vh;
+}
+summary {
+  cursor: pointer;
+  padding: 8px;
+  border-bottom: 1px solid #e2eef7;
+}
+strong {
+  color: #a15500;
+}
+summary strong {
+  float: right;
+}
+.Met {
+  color: green;
+}
+.Clash {
+  color: #b92336;
+}
+.slot {
+  padding: 8px 16px;
+  border-left: 3px solid #70bde7;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 5%;
+  background: #153953;
+  color: white;
+  z-index: 5;
+}
+@media (max-width: 760px) {
+  main {
+    align-items: start;
+    background: linear-gradient(#eef9ff 40%, transparent 80%);
+    min-height: 810px;
+  }
+  .scene {
+    height: 60%;
+    top: auto;
+    object-position: right;
+  }
+  .hero {
+    padding: 44px 6%;
+  }
+  .hero button {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .logo {
+    font-size: 18px;
+  }
+  header {
+    padding: 10px 3%;
+  }
+  .box {
+    padding: 15px;
+  }
+  .hero .demo {
+    margin: 0;
+  }
+  .scroll {
+    max-height: 65vh;
+  }
+}
+@media(max-width:760px){
+ main{background:#eef9ff;overflow:hidden;min-height:max(780px,calc(100svh - 68px))}
+ .scene{width:auto;height:44%;left:auto;right:0;mask-image:linear-gradient(transparent,#000 28%)}
+ .hero{padding-top:32px}
+ .hero h1{font-size:10.5vw}
+}

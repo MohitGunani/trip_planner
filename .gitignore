@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.venv/
+__pycache__/
+.aws-sam/
+work/
+attachments/
+shared/
+.env.*
+!.env.example
