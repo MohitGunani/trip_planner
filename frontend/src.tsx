@@ -1,7 +1,7 @@
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Snowflake,
+  Compass,
   Plus,
   ArrowRight,
   Play,
@@ -9,10 +9,10 @@ import {
   Send,
   Copy,
   Users,
-  Mountain,
+  MapPinned,
   KeyRound,
 } from "lucide-react";
-import Alpine from "./Alpine";
+import lake from "./udaipur.webp";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import demo from "../backend/demoData.json";
@@ -51,14 +51,14 @@ const chips = [
   ["₹8k", "₹15k", "₹25k", "Flexible"],
   ["2 hrs", "4 hrs", "6+ hrs"],
   ["Veg", "Jain/Satvik", "No street food", "Open to all"],
-  ["Ground floor/lift", "Heater essential", "Private room", "Budget sharing"],
+  ["Ground floor/lift", "AC essential", "Private room", "Budget sharing"],
   ["Early bird 6 AM", "Balanced 8 AM", "Relaxed 9:30+ AM"],
 ];
 const tabs = ["Balanced Harmony", "Comfort & Easy Pace", "Budget-Smart"];
 const seed: Room = {
   ...demo,
   me: "a",
-  code: "MANALI",
+  code: "UDAIPUR",
   mock: true,
   plans: demo.plans,
   version: 1,
@@ -114,7 +114,7 @@ function App() {
       wait(
         (
           {
-            video: "Checking winter conditions…",
+            video: "Checking group fit…",
             chat: "Checking for changes…",
             apply: "Updating itinerary…",
             card: "Saving preferences…",
@@ -194,7 +194,7 @@ function App() {
   const share =
     p &&
     [
-      `❄️ *${r.origin} → ${r.destination}* • ${r.start} – ${r.end}`,
+      `🧭 *${r.origin} → ${r.destination}* • ${r.start} – ${r.end}`,
       tabs[index],
       "Estimated range per person: " + p.cost,
       "Planning guidance: " + p.rooms,
@@ -229,8 +229,10 @@ function App() {
           className="logo"
           onClick={() => location.assign(location.pathname)}
         >
-          <Snowflake />
-          WinterTrip <span>Sync</span>
+          <Compass />
+          <span>
+            Trip<b>Sync</b>
+          </span>
         </button>
         {screen === "room" ? (
           controls
@@ -248,19 +250,23 @@ function App() {
       </header>
       {screen === "home" ? (
         <main>
-          <Alpine />
+          <img
+            className="scene"
+            src={lake}
+            alt="A boat crossing Lake Pichola near Udaipur’s palaces"
+          />
           <section className="hero">
             <small>
-              <Mountain /> AI GROUP TRIP PLANNER
+              <MapPinned /> AI GROUP TRIP PLANNER
             </small>
             <h1>
-              Plan winter trips,
+              Plan your trip,
               <br />
               <em>together.</em>
             </h1>
             <p>
-              Bring everyone’s nakhre, travel videos and votes into one winter
-              itinerary that works for the whole group.
+              Share your travel ideas, compare budgets and vote on an itinerary
+              that works for everyone.
             </p>
             <div className="flex gap-3 flex-wrap">
               <button
@@ -372,7 +378,7 @@ function App() {
                 {r.messages.map(({ sender, text, type, payload: q }, i) => (
                   <div key={i} className={q ? "bubble ai" : "bubble"}>
                     <b>
-                      {sender} {type === "video_card" && "· Winter Reality"}{" "}
+                      {sender} {type === "video_card" && "· Trip Check"}{" "}
                       {type === "poll" && "· Quick vote"}{" "}
                       {type === "change_card" && "· Change proposal"}
                     </b>
@@ -449,7 +455,7 @@ function App() {
             <section
               className={"box scroll " + (!mobile ? "hidden md:block" : "")}
             >
-              <h3>{p ? "Live itinerary" : "Choose a winter destination"}</h3>
+              <h3>{p ? "Live itinerary" : "Choose a destination"}</h3>
               {!p &&
                 r.shortlist?.map((s) => (
                   <button

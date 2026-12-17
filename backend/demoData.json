@@ -1,8 +1,8 @@
 {
   "origin": "Delhi",
-  "destination": "Manali",
-  "start": "2026-12-26",
-  "end": "2026-12-28",
+  "destination": "Udaipur",
+  "start": "2027-03-12",
+  "end": "2027-03-14",
   "groupMode": "Family",
   "members": [
     {
@@ -17,7 +17,7 @@
       ],
       "must": "Scenic café",
       "avoid": "",
-      "note": "One snow viewpoint"
+      "note": "A boat ride on Lake Pichola"
     },
     {
       "id": "b",
@@ -29,9 +29,9 @@
         "Ground floor/lift",
         "Relaxed 9:30+ AM"
       ],
-      "must": "Mountain views",
+      "must": "Lake views",
       "avoid": "Steep stairs",
-      "note": "No cold night markets"
+      "note": "No late nights"
     },
     {
       "id": "c",
@@ -40,7 +40,7 @@
         "₹15k",
         "4 hrs",
         "Veg",
-        "Heater essential",
+        "AC essential",
         "Balanced 8 AM"
       ],
       "must": "Temple",
@@ -57,7 +57,7 @@
         "Budget sharing",
         "Early bird 6 AM"
       ],
-      "must": "Snow point",
+      "must": "Sunrise walk",
       "avoid": "",
       "note": "Early start!"
     }
@@ -65,27 +65,27 @@
   "messages": [
     {
       "sender": "Kabir",
-      "text": "Can we leave for Solang at 6 AM? ❄️",
+      "text": "Can we walk by Fateh Sagar at 6 AM? 🌅",
       "type": "chat"
     },
     {
       "sender": "Papa",
-      "text": "Let’s wait for daylight and have a slow breakfast.",
+      "text": "Let’s sleep in and have breakfast by the lake.",
       "type": "chat"
     },
     {
       "sender": "Anya",
-      "text": "Sample YouTube link • https://youtu.be/DEMOsolang1 — Solang day trip",
+      "text": "Sample YouTube link • https://youtu.be/DEMOlake123 — Lake Pichola boat ride",
       "type": "chat"
     },
     {
       "sender": "Sync",
       "type": "video_card",
-      "text": "Solang Valley • sample notes",
+      "text": "Lake Pichola • sample notes",
       "payload": {
         "verdict": "Conditional",
-        "safety": "Leave after 9:30 AM. Check ice and road closures first.",
-        "fit": "Kabir gets snow views, but traffic could exceed Papa’s 2-hour limit."
+        "safety": "Confirm sailing times and step-free boarding. Wear a life jacket.",
+        "fit": "Anya gets her boat ride. Papa may need help if the jetty has steep steps."
       }
     },
     {
@@ -94,7 +94,7 @@
       "text": "When should we head out?",
       "payload": {
         "options": [
-          "6 AM snow point",
+          "6 AM lakeside walk",
           "9:30 AM scenic café"
         ],
         "votes": {
@@ -107,22 +107,22 @@
   "plans": [
     {
       "cost": "₹9,000–12,000",
-      "rooms": "Heated lift hotel • parents together, siblings in twin room",
+      "rooms": "Hotel with AC and lift • parents together, siblings in twin room",
       "days": [
         [
-          "10:00 · Arrive after overnight bus from Delhi. Allow 90 min for fog delays.",
+          "10:00 · Arrive after overnight bus from Delhi. Allow 90 min for traffic.",
           "12:00 · Bag drop and Jain lunch",
           "14:00 · Check-in and rest",
-          "16:00 · Short Mall Road stroll, back before dusk"
+          "16:00 · Short walk along Fateh Sagar"
         ],
         [
-          "09:45 · Breakfast and road check",
-          "10:45 · Solang Valley if clear, turn back after 55 min",
+          "09:45 · Breakfast and weather check",
+          "10:45 · Lake Pichola boat ride if boarding is accessible",
           "13:15 · Vegetarian lunch",
           "15:00 · Scenic café, return by 16:45"
         ],
         [
-          "10:00 · Hadimba Temple grounds, Papa can skip steps",
+          "10:00 · Jagdish Temple visit, Papa can meet us at the café below",
           "12:00 · Check out and leave bags",
           "14:00 · Lunch and souvenir shopping",
           "16:00 · Transfer to Delhi bus with 60 min buffer"
@@ -142,33 +142,33 @@
         {
           "name": "Maa",
           "status": "Met",
-          "reason": "Temple visit fits. Confirm heater and meal options."
+          "reason": "Temple visit fits. Confirm AC and meal options."
         },
         {
           "name": "Kabir",
           "status": "Clash",
-          "reason": "Early snow start dropped for daylight. Over ₹8k cap."
+          "reason": "Sunrise walk moved later for Papa. Over ₹8k cap."
         }
       ]
     },
     {
       "cost": "₹14,000–18,000",
-      "rooms": "Two heated ground-floor rooms near Mall Road",
+      "rooms": "Two ground-floor rooms with AC near Fateh Sagar",
       "days": [
         [
-          "10:00 · Arrive after overnight bus from Delhi. Allow 90 min for fog delays.",
+          "10:00 · Arrive after overnight bus from Delhi. Allow 90 min for traffic.",
           "12:00 · Bag drop and Jain lunch",
           "14:00 · Check-in and rest",
-          "16:00 · Short Mall Road stroll, back before dusk"
+          "16:00 · Short walk along Fateh Sagar"
         ],
         [
-          "09:45 · Breakfast and road check",
-          "11:00 · Riverside café with mountain views",
+          "09:45 · Breakfast and weather check",
+          "11:00 · Shaded lakeside terrace at Fateh Sagar",
           "13:15 · Vegetarian lunch",
           "15:00 · Scenic café, return by 16:45"
         ],
         [
-          "10:00 · Hadimba Temple grounds, Papa can skip steps",
+          "10:00 · Jagdish Temple visit, Papa can meet us at the café below",
           "12:00 · Check out and leave bags",
           "14:00 · Lunch and souvenir shopping",
           "16:00 · Transfer to Delhi bus with 60 min buffer"
@@ -188,33 +188,33 @@
         {
           "name": "Maa",
           "status": "Partial",
-          "reason": "Temple visit fits. Confirm heater and meal options."
+          "reason": "Temple visit fits. Confirm AC and meal options."
         },
         {
           "name": "Kabir",
           "status": "Clash",
-          "reason": "Early snow start dropped for daylight. Over ₹8k cap."
+          "reason": "Sunrise walk moved later for Papa. Over ₹8k cap."
         }
       ]
     },
     {
       "cost": "₹6,500–8,000",
-      "rooms": "Two twin rooms • confirm heater surcharge and lift",
+      "rooms": "Two twin rooms • confirm AC surcharge and lift",
       "days": [
         [
-          "10:00 · Arrive after overnight bus from Delhi. Allow 90 min for fog delays.",
+          "10:00 · Arrive after overnight bus from Delhi. Allow 90 min for traffic.",
           "12:00 · Bag drop and Jain lunch",
           "14:00 · Check-in and rest",
-          "16:00 · Short Mall Road stroll, back before dusk"
+          "16:00 · Short walk along Fateh Sagar"
         ],
         [
-          "09:45 · Breakfast and road check",
-          "10:30 · Local bus to Vashisht village",
+          "09:45 · Breakfast and weather check",
+          "10:30 · Shared auto to Saheliyon Ki Bari",
           "13:15 · Vegetarian lunch",
           "15:00 · Scenic café, return by 16:45"
         ],
         [
-          "10:00 · Hadimba Temple grounds, Papa can skip steps",
+          "10:00 · Jagdish Temple visit, Papa can meet us at the café below",
           "12:00 · Check out and leave bags",
           "14:00 · Lunch and souvenir shopping",
           "16:00 · Transfer to Delhi bus with 60 min buffer"
@@ -234,12 +234,12 @@
         {
           "name": "Maa",
           "status": "Partial",
-          "reason": "Temple visit fits. Confirm heater and meal options."
+          "reason": "Temple visit fits. Confirm AC and meal options."
         },
         {
           "name": "Kabir",
           "status": "Partial",
-          "reason": "Early snow start dropped for daylight. Within budget."
+          "reason": "Sunrise walk moved later for Papa. Within budget."
         }
       ]
     }

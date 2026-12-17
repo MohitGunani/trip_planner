@@ -3,8 +3,8 @@ body {
   font:
     500 15px/1.6 "Manrope Variable",
     sans-serif;
-  color: #103351;
-  background: #f0f7fc;
+  color: #123e36;
+  background: #fbf8ee;
 }
 header,
 button,
@@ -15,13 +15,13 @@ small {
 }
 header {
   padding: 15px 6%;
-  background: white;
+  background: transparent;
   flex-wrap: wrap;
 }
 button {
   cursor: pointer;
   display: inline-flex;
-  background: #edf5fb;
+  background: #eaf3ed;
   padding: 9px 14px;
   border-radius: 11px;
   font-weight: 750;
@@ -55,28 +55,35 @@ em,
 .demo,
 small,
 b {
-  color: #086fb2;
+  color: #007767;
 }
 .light {
   background: white;
-  border: 1px solid #c7dded;
+  border: 1px solid #cadbd1;
 }
 main {
-  position: relative;
-  min-height: calc(100svh - 82px);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  isolation: isolate;
+  gap: 4vw;
+  padding: 3vh 7% 6vh;
+  min-height: calc(100svh - 84px);
+  max-width: 1700px;
+  margin: auto;
 }
 .scene {
-  position: absolute;
-  inset: 0;
+  grid-column: 2;
+  grid-row: 1;
   width: 100%;
-  height: 100%;
-  z-index: -1;
+  height: clamp(460px, 77svh, 880px);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 26% 26% 24px 24px / 22% 22% 24px 24px;
+  box-shadow: 0 12px 30px #4e441316;
 }
 .hero {
-  padding: 6% 0 9% 8%;
+  grid-row: 1;
+  grid-column: 1;
 }
 small {
   font-size: 12px;
@@ -84,7 +91,7 @@ small {
   letter-spacing: 1.6px;
 }
 h1 {
-  font-size: clamp(48px, 6vw, 100px);
+  font-size: clamp(48px, 6.15vw, 100px);
   line-height: 1.08;
   font-weight: 850;
   letter-spacing: -0.06em;
@@ -99,15 +106,15 @@ p {
   font-size: 18px;
   max-width: 495px;
   margin-bottom: 28px;
-  color: #385670;
+  color: #45645d;
 }
 .primary,
 .active {
-  background: #076eb3;
+  background: #00685a;
   color: white;
 }
 .hero button {
-  padding: 16px 21px;
+  padding: 15px 18px;
   font-size: 15px;
 }
 .hero .demo {
@@ -127,8 +134,8 @@ article {
   background: white;
   padding: 22px;
   border-radius: 20px;
-  border: 1px solid #deebf5;
-  box-shadow: 0 6px 24px #13446709;
+  border: 1px solid #e6e5d9;
+  box-shadow: 0 6px 24px #17473609;
   min-width: 0;
 }
 h2,
@@ -144,7 +151,7 @@ h3 {
 aside {
   position: fixed;
   inset: 0;
-  background: #09274777;
+  background: #052d2677;
   display: grid;
   place-items: center;
   z-index: 2;
@@ -159,7 +166,7 @@ select {
   display: block;
   width: 100%;
   padding: 11px;
-  border: 1px solid #ccddea;
+  border: 1px solid #d4ded4;
   border-radius: 11px;
   margin: 8px 0 14px;
 }
@@ -175,13 +182,13 @@ input {
 }
 .bubble {
   border-radius: 14px;
-  background: #f5f7fa;
+  background: #f8f7f1;
   padding: 14px;
   margin: 10px 0;
   overflow-wrap: anywhere;
 }
 .ai {
-  background: #e8f6ff;
+  background: #e6f5ee;
 }
 .scroll {
   overflow: auto;
@@ -190,7 +197,7 @@ input {
 summary {
   cursor: pointer;
   padding: 8px;
-  border-bottom: 1px solid #e2eef7;
+  border-bottom: 1px solid #e5ebe4;
 }
 strong {
   color: #a15500;
@@ -206,56 +213,104 @@ summary strong {
 }
 .slot {
   padding: 8px 16px;
-  border-left: 3px solid #70bde7;
+  border-left: 3px solid #e99347;
 }
 .toast {
   position: fixed;
   bottom: 20px;
   left: 5%;
-  background: #153953;
+  background: #113b35;
   color: white;
   z-index: 5;
 }
-@media (max-width: 760px) {
+.logo span {
+  color: #123e36;
+  font-weight: 850;
+  font-size: 25px;
+}
+.logo svg,
+.logo b,
+.demo,
+small {
+  color: #b3471c;
+}
+.logo b {
+  font-weight: 850;
+}
+header {
+  border-bottom: 1px solid #e7e4d8;
+}
+header .light {
+  background: transparent;
+  border-color: #aebfb2;
+}
+em {
+  color: #007566;
+}
+.hero button {
+  border-radius: 40px;
+}
+.hero .primary {
+  box-shadow: 0 5px 12px #00685a22;
+}
+@media (max-width: 1040px) {
+  .hero button {
+    font-size: 13px;
+    padding: 12px 13px;
+  }
   main {
-    align-items: start;
-    background: linear-gradient(#eef9ff 40%, transparent 80%);
-    min-height: 810px;
+    padding-inline: 5%;
+    gap: 2vw;
   }
   .scene {
-    height: 60%;
-    top: auto;
-    object-position: right;
+    height: 57vw;
   }
-  .hero {
-    padding: 44px 6%;
+}
+@media (max-width: 780px) {
+  main {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 36px 6%;
+    gap: 20px;
   }
-  .hero button {
-    padding: 12px;
-    font-size: 13px;
+  .hero,
+  .scene {
+    width: 100%;
+    max-width: 530px;
+  }
+  .scene {
+    height: auto;
+    aspect-ratio: 1.15;
+    object-position: center 10%;
+    border-radius: 24px;
+  }
+  h1 {
+    font-size: min(11.7vw, 68px);
+    margin: 16px 0;
   }
   .hero p {
     font-size: 16px;
+    margin-bottom: 18px;
   }
-  .logo {
-    font-size: 18px;
+  .hero .demo {
+    margin-top: 7px;
+  }
+  .hero button {
+    padding: 12px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .hero .flex {
+    gap: 5px;
   }
   header {
-    padding: 10px 3%;
+    padding: 10px 4%;
   }
   .box {
     padding: 15px;
   }
-  .hero .demo {
-    margin: 0;
-  }
   .scroll {
     max-height: 65vh;
   }
-}
-@media(max-width:760px){
- main{background:#eef9ff;overflow:hidden;min-height:max(780px,calc(100svh - 68px))}
- .scene{width:auto;height:44%;left:auto;right:0;mask-image:linear-gradient(transparent,#000 28%)}
- .hero{padding-top:32px}
- .hero h1{font-size:10.5vw}
 }

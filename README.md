@@ -1,6 +1,6 @@
-# WinterTrip Sync ❄
+# TripSync
 
-A Winter Hacks project for Indian families and friends. Bring food rules, mobility needs, late starts and winter video research into a shared plan. Members can see compromises and vote before a new itinerary replaces the current one.
+A year-round group trip planner for families and friends in India. Bring food rules, mobility needs, late starts and travel video research into a shared plan. Members can see compromises and vote before a new itinerary replaces the current one.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ npm run dev
 
 Open the URL printed by Vite. The dev server proxies /api to 127.0.0.1:8765. Leave both terminals running. To use the built bundle, serve it with a matching /api reverse proxy or set VITE_API_URL before building.
 
-Select **Load Demo Family Trip** to create a new copy of backend/demoData.json as Anya. Vote for the café and apply the winner. Send “Actually keep budget under ₹12k and skip the temple”. Preview and apply. Try “Note: Solang snow viewpoint at 11 AM”. Open a copied invite in a separate browser profile to join as another person. For a new trip, leave destination blank for the shortlist. Share copies the selected plan for WhatsApp.
+Select **Load Demo Family Trip** to create a new copy of backend/demoData.json as Anya. Vote for the café and apply the winner. Send “Actually keep budget under ₹12k and skip the temple”. Preview and apply. Try “Note: Lake Pichola boat ride at 11 AM”. Open a copied invite in a separate browser profile to join as another person. For a new trip, leave destination blank for the shortlist. Share copies the selected plan for WhatsApp.
 
 The demo starts with a fictional YouTube example and prewritten analysis. Paste a real public link for the English/Hindi caption attempt. If blocked, resend a title or caption prefixed with **Note:**. Reels use supplied notes only. Video analysis is planning advice based on the supplied material. Check weather, roads, accessibility and prices independently.
 
@@ -73,15 +73,15 @@ Use an AWS account with billing enabled. API, hosting, storage, logs and model c
 2. Start Docker and run these commands at the root, replacing the profile and origin.
 
 ```sh
-export AWS_PROFILE=winter
+export AWS_PROFILE=tripsync
 export AWS_DEFAULT_REGION=us-east-1
 aws sso login --profile "$AWS_PROFILE"
 aws sts get-caller-identity
 aws bedrock get-inference-profile --inference-profile-identifier us.amazon.nova-lite-v1:0
 sam validate --template-file infra/template.json
 sam build --use-container --template-file infra/template.json
-sam deploy --template-file .aws-sam/build/template.yaml --stack-name wintertrip-sync --resolve-s3 --capabilities CAPABILITY_IAM --parameter-overrides Origin=https://main.YOURAPP.amplifyapp.com
-aws cloudformation describe-stacks --stack-name wintertrip-sync --query 'Stacks[0].Outputs'
+sam deploy --template-file .aws-sam/build/template.yaml --stack-name tripsync --resolve-s3 --capabilities CAPABILITY_IAM --parameter-overrides Origin=https://main.YOURAPP.amplifyapp.com
+aws cloudformation describe-stacks --stack-name tripsync --query 'Stacks[0].Outputs'
 ```
 
 3. Set Amplify Hosting **Environment variables** → VITE_API_URL to the ApiUrl output. Redeploy the branch. If using a custom domain, redeploy SAM with the new Origin for CORS.
@@ -90,14 +90,14 @@ aws cloudformation describe-stacks --stack-name wintertrip-sync --query 'Stacks[
 ### Verify for a three-minute demo
 
 - **0:00–0:40** Open the seeded room. Show the four receipts, poll and version. Seed loading alone does not invoke Bedrock.
-- **0:40–1:40** Send a budget change, accept it, then paste a video note. Show the new itinerary, Winter Reality card and share summary.
-- **1:40–2:15** In CloudFormation → wintertrip-sync → Resources, open each physical DynamoDB table. In Explore items query tripId using the displayed room code. Show the Messages payload and two Itineraries versions. Avoid displaying tokens or private member details.
+- **0:40–1:40** Send a budget change, accept it, then paste a video note. Show the new itinerary, Trip Check card and share summary.
+- **1:40–2:15** In CloudFormation → tripsync → Resources, open each physical DynamoDB table. In Explore items query tripId using the displayed room code. Show the Messages payload and two Itineraries versions. Avoid displaying tokens or private member details.
 - **2:15–2:55** Open each Lambda → Monitor → View CloudWatch logs. Show the latest START, Request status 200 and REPORT records. In CloudWatch Metrics check AWS/Bedrock Invocations for the model after metrics arrive. Lambda status alone does not prove model use.
 
 ### Boundaries and cleanup
 
-This is a hackathon app. Anyone with an invite can join and view shared preferences. Same-tab tokens use sessionStorage. There is no account recovery. Limits are 10 days, 20 members and 250 messages per room. Room reads fetch full history. Before public use add identity and authorization controls, per-user quotas, retention/deletion rules, pagination and monitoring. CORS alone cannot prevent API abuse. Use sample data for the demo. Delete the Amplify app and run `sam delete --stack-name wintertrip-sync` when finished. This removes stack tables and trip data. Review remaining CloudWatch logs and S3 artifacts.
+This is a hackathon app. Anyone with an invite can join and view shared preferences. Same-tab tokens use sessionStorage. There is no account recovery. Limits are 10 days, 20 members and 250 messages per room. Room reads fetch full history. Before public use add identity and authorization controls, per-user quotas, retention/deletion rules, pagination and monitoring. CORS alone cannot prevent API abuse. Use sample data for the demo. Delete the Amplify app and run `sam delete --stack-name tripsync` when finished. This removes stack tables and trip data. Review remaining CloudWatch logs and S3 artifacts.
 
 ## AI Tools Used
 
-OpenAI Codex generated the application code, SVG landscape, sample data, infrastructure, documentation and tests. Amazon Bedrock Nova Lite is the configured runtime model for deployed planning and analysis. The offline simulation requires no model. No live AWS deployment is implied by the local verification.
+OpenAI Codex generated the application code, UI styling, sample data, infrastructure, documentation and tests. OpenAI image generation created the Udaipur illustration. Amazon Bedrock Nova Lite is the configured runtime model for deployed planning and analysis. The offline simulation requires no model. No live AWS deployment is implied by the local verification.
